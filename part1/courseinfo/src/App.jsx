@@ -1,18 +1,17 @@
 const App = () => {
-  const course = 'Full Stack application development'
-  const parts = [
-    { part: 'Fundamentals of React', exercises: 10},
-    { part: 'Using props to pass data', exercises: 7},
-    { part: 'State of a component', exercises: 14}
+  const course = {
+    name: 'Full Stack application development',
+    parts: [
+    { name: 'Fundamentals of React', exercises: 10},
+    { name: 'Using props to pass data', exercises: 7},
+    { name: 'State of a component', exercises: 14}
   ]
-
+  }
   return (
     <div>
       <Header course={course} />
-      <Content parts={parts[0]} />
-      <Content parts={parts[1]} />
-      <Content parts={parts[2]} />
-      <Total parts={parts} />
+      <Content parts={course.parts} />
+      <Total parts={course.parts} />
     </div>
   )
 }
@@ -20,9 +19,10 @@ const App = () => {
 const Header = (props) => {
   return (
     <>
-      <h1>{props.course}</h1>
+      <h1>{props.course.name}</h1>
     </>
   )
+
 }
 
 const Content = (props) => {
@@ -36,7 +36,9 @@ const Content = (props) => {
 const Part = (props) => {
   return (
     <>
-      <p>{props.parts.part} {props.parts.exercises}</p>
+      <p>{props.parts[0].name} {props.parts[0].exercises}</p>
+      <p>{props.parts[1].name} {props.parts[1].exercises}</p>
+      <p>{props.parts[2].name} {props.parts[2].exercises}</p>
     </>
   )
 }
