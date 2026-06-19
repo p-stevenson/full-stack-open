@@ -14,6 +14,7 @@ dist-ssr
 
 # Editor directories and files
 **/part1a-tutorial
+**/part1c-tutorial
 .vscode/*
 !.vscode/extensions.json
 .idea
