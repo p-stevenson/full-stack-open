@@ -2,20 +2,22 @@ import { useState } from 'react'
 
 const Button = ({ onClick, text }) => <button onClick={onClick}>{text}</button>
 
-const StatisticsLine = ({text, value}) => <p>{text} {value}</p>
+const StatisticsLine = ({text, value}) => <tr><td>{text}</td><td>{value}</td></tr>
 
 const Statistics = (props) => {
 
+  const calcAverage = () => (props.good + (props.bad * -1)) / props.total
+  const calcPositive = () => props.good / props.total * 100 + '%'
+
   if (props.total === 0) {
     return (
-      <>
-        <h3>No feedback given</h3>
-      </>
+      <tr>
+        <th>
+          No feedback given
+        </th>
+      </tr>
     )
   } 
-  const calcAverage = () => (props.good + (props.bad * -1)) / props.total
-
-  const calcPositive = () => props.good / props.total * 100 + '%'
   
   return (
     <>
@@ -58,7 +60,11 @@ const App = () => {
       <Button onClick={handleNeutral} text='neutral'/>
       <Button onClick={handleBad} text='bad'/>
       <h2>Statistics</h2>
-      <Statistics good={good} neutral={neutral} bad={bad} total={total}/>
+      <table>
+        <tbody>
+          <Statistics good={good} neutral={neutral} bad={bad} total={total}/>
+        </tbody>
+      </table>
     </div>
   )
 }
