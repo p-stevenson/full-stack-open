@@ -2,7 +2,18 @@ import { useState } from 'react'
 
 const Button = ({ onClick, text }) => <button onClick={onClick}>{text}</button>
 
-const Votes = (props) => <p>has {props.votes} votes</p>
+const Votes = ({votes}) => <p>has {votes} votes</p>
+
+const TopAnecdote = ({votes, anecdotes}) => {
+
+  const mostVotes = Object.keys(votes).reduce((a, b) => votes[a] > votes[b] ? a : b)
+  return (
+    <>
+      <q>{anecdotes[mostVotes]}</q>
+      <p>It has {votes[mostVotes]} votes</p>
+    </>
+  )
+}
 
 const App = () => {
 
@@ -27,19 +38,19 @@ const App = () => {
     setVote(copy)
   }
 
-  const handleSelection = () => {
-    // const updatedSelection = Math.floor(Math.random() * 8)
-    setSelected(Math.floor(Math.random() * 8))
-  }  
+  const handleSelection = () => setSelected(Math.floor(Math.random() * 8)) 
 
   return (
     <div>
-      <p>
+      <h1>Anecdote of the Day</h1>
+      <q>
         {anecdotes[selected]} 
-      </p>
+      </q>
       <Votes votes={votes[selected]}/>
       <Button onClick={handleSelection} text='next anecdote'/>
       <Button onClick={addVote} text='vote'/>
+      <h2>Anecdote with most votes:</h2>
+      <TopAnecdote votes={votes} anecdotes={anecdotes}/>
     </div>
   )
 }
